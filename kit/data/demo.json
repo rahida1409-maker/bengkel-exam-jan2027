@@ -1,0 +1,1471 @@
+{
+ "meta": {
+  "tajuk": "Peperiksaan Akhir Sesi Contoh",
+  "organisasi": "Fakulti Demo",
+  "sumber": "demo",
+  "dijana": "2027-02-02T08:15:00",
+  "hariIni": "2027-02-02",
+  "nota": "Semua nama, kursus, tarikh dan angka dalam fail ini adalah rekaan untuk demonstrasi."
+ },
+ "hebahan": [
+  {
+   "tarikh": "2027-02-01",
+   "mesej": "Semua semakan Vetter perlu siap sebelum 29 Jan. Kertas yang dikembalikan untuk pindaan perlu dihantar semula dalam 3 hari bekerja."
+  }
+ ],
+ "tarikh": [
+  {
+   "peringkat": "draf",
+   "label": "Draf soalan",
+   "pemilik": "AJK",
+   "mula": "2027-01-04",
+   "tamat": "2027-01-15"
+  },
+  {
+   "peringkat": "semakan",
+   "label": "Semakan Vetter",
+   "pemilik": "Vetter",
+   "mula": "2027-01-18",
+   "tamat": "2027-01-29"
+  },
+  {
+   "peringkat": "rp",
+   "label": "Pengesahan RP",
+   "pemilik": "RP",
+   "mula": "2027-02-01",
+   "tamat": "2027-02-12"
+  },
+  {
+   "peringkat": "serahan",
+   "label": "Serahan ke unit peperiksaan",
+   "pemilik": "Lead",
+   "mula": "2027-02-15",
+   "tamat": "2027-02-19"
+  },
+  {
+   "peringkat": "peperiksaan",
+   "label": "Peperiksaan bermula",
+   "pemilik": "",
+   "mula": "2027-03-08",
+   "tamat": "2027-03-08"
+  }
+ ],
+ "kursus": [
+  {
+   "kod": "SAS101",
+   "nama": "Kimia Asas",
+   "jabatan": "Jabatan Sains Asas",
+   "ajk": "Dr. Aisyah Kamal",
+   "vetter": "Dr. Kumar Raj",
+   "rp": "Pn. Nurul Izzah",
+   "status": {
+    "draf": "Siap",
+    "semakan": "Siap",
+    "rp": "Siap"
+   },
+   "kemaskini": "2027-02-01T15:51:00"
+  },
+  {
+   "kod": "SAS115",
+   "nama": "Biologi Sel",
+   "jabatan": "Jabatan Sains Asas",
+   "ajk": "En. Faris Halim",
+   "vetter": "Dr. Aisyah Kamal",
+   "rp": "Pn. Nurul Izzah",
+   "status": {
+    "draf": "Siap",
+    "semakan": "Siap",
+    "rp": "Dalam proses"
+   },
+   "kemaskini": "2027-01-31T15:43:00"
+  },
+  {
+   "kod": "SAS130",
+   "nama": "Fizik Am",
+   "jabatan": "Jabatan Sains Asas",
+   "ajk": "Dr. Kumar Raj",
+   "vetter": "En. Faris Halim",
+   "rp": "Pn. Nurul Izzah",
+   "status": {
+    "draf": "Siap",
+    "semakan": "Dalam proses",
+    "rp": "Belum mula"
+   },
+   "kemaskini": "2027-01-24T15:32:00"
+  },
+  {
+   "kod": "KJM201",
+   "nama": "Statik Kejuruteraan",
+   "jabatan": "Jabatan Kejuruteraan",
+   "ajk": "Cik Tan Mei Ling",
+   "vetter": "En. Zulkifli Ahmad",
+   "rp": "En. Daniel Wong",
+   "status": {
+    "draf": "Siap",
+    "semakan": "Siap",
+    "rp": "Siap"
+   },
+   "kemaskini": "2027-01-30T15:12:00"
+  },
+  {
+   "kod": "KJM214",
+   "nama": "Litar Elektrik",
+   "jabatan": "Jabatan Kejuruteraan",
+   "ajk": "En. Zulkifli Ahmad",
+   "vetter": "Cik Tan Mei Ling",
+   "rp": "En. Daniel Wong",
+   "status": {
+    "draf": "Siap",
+    "semakan": "Perlu pindaan",
+    "rp": "Belum mula"
+   },
+   "kemaskini": "2027-01-28T15:49:00"
+  },
+  {
+   "kod": "KJM230",
+   "nama": "Bahan Kejuruteraan",
+   "jabatan": "Jabatan Kejuruteraan",
+   "ajk": "Cik Tan Mei Ling",
+   "vetter": "En. Zulkifli Ahmad",
+   "rp": "En. Daniel Wong",
+   "status": {
+    "draf": "Dalam proses",
+    "semakan": "Belum mula",
+    "rp": "Belum mula"
+   },
+   "kemaskini": "2027-01-18T15:35:00"
+  },
+  {
+   "kod": "PGU110",
+   "nama": "Prinsip Pengurusan",
+   "jabatan": "Jabatan Pengurusan",
+   "ajk": "Pn. Liyana Omar",
+   "vetter": "Pn. Rosnah Ismail",
+   "rp": "Dr. Kumar Raj",
+   "status": {
+    "draf": "Siap",
+    "semakan": "Siap",
+    "rp": "Siap"
+   },
+   "kemaskini": "2027-01-29T15:33:00"
+  },
+  {
+   "kod": "PGU125",
+   "nama": "Perakaunan Asas",
+   "jabatan": "Jabatan Pengurusan",
+   "ajk": "Pn. Rosnah Ismail",
+   "vetter": "Pn. Liyana Omar",
+   "rp": "Dr. Kumar Raj",
+   "status": {
+    "draf": "Siap",
+    "semakan": "Siap",
+    "rp": "Dalam proses"
+   },
+   "kemaskini": "2027-01-27T15:25:00"
+  },
+  {
+   "kod": "PGU140",
+   "nama": "Pemasaran",
+   "jabatan": "Jabatan Pengurusan",
+   "ajk": "Pn. Liyana Omar",
+   "vetter": "Pn. Rosnah Ismail",
+   "rp": "",
+   "status": {
+    "draf": "Siap",
+    "semakan": "Dalam proses",
+    "rp": "Belum mula"
+   },
+   "kemaskini": "2027-01-25T15:14:00"
+  },
+  {
+   "kod": "BHS101",
+   "nama": "Bahasa Inggeris Akademik",
+   "jabatan": "Jabatan Bahasa",
+   "ajk": "Dr. Hafiz Nordin",
+   "vetter": "En. Faris Halim",
+   "rp": "Dr. Aisyah Kamal",
+   "status": {
+    "draf": "Siap",
+    "semakan": "Siap",
+    "rp": "Belum mula"
+   },
+   "kemaskini": "2027-01-28T15:36:00"
+  },
+  {
+   "kod": "BHS120",
+   "nama": "Komunikasi Profesional",
+   "jabatan": "Jabatan Bahasa",
+   "ajk": "En. Faris Halim",
+   "vetter": "Dr. Hafiz Nordin",
+   "rp": "Dr. Aisyah Kamal",
+   "status": {
+    "draf": "Siap",
+    "semakan": "Perlu pindaan",
+    "rp": "Belum mula"
+   },
+   "kemaskini": "2027-01-23T15:31:00"
+  },
+  {
+   "kod": "BHS135",
+   "nama": "Bahasa Arab Asas",
+   "jabatan": "Jabatan Bahasa",
+   "ajk": "Dr. Hafiz Nordin",
+   "vetter": "En. Faris Halim",
+   "rp": "Dr. Aisyah Kamal",
+   "status": {
+    "draf": "Belum mula",
+    "semakan": "Belum mula",
+    "rp": "Belum mula"
+   },
+   "kemaskini": "2027-01-15T11:17:00"
+  }
+ ],
+ "senaraiSemak": {
+  "draf": [
+   "Sekurang-kurangnya 2 set soalan lengkap",
+   "Skema jawapan disediakan untuk setiap set",
+   "Templat kertas soalan terkini digunakan",
+   "Fail dimuat naik ke folder kursus"
+  ],
+  "semakan": [
+   "Soalan disemak berpandukan JSU",
+   "Aras kognitif, CO dan PO sepadan",
+   "Ulasan direkod dalam tab Ulasan (terhad)",
+   "Borang semakan Vetter diisi"
+  ],
+  "rp": [
+   "Satu set dipilih untuk peperiksaan",
+   "Format, muka surat dan penomboran disemak",
+   "Kod kursus dan arahan seragam di muka hadapan",
+   "Borang pengakuan dan borang serahan ditandatangani"
+  ]
+ },
+ "semakan": {
+  "SAS101": {
+   "draf": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "semakan": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "rp": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "SAS115": {
+   "draf": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "semakan": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "rp": [
+    true,
+    true,
+    false,
+    false
+   ]
+  },
+  "SAS130": {
+   "draf": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "semakan": [
+    true,
+    true,
+    true,
+    false
+   ],
+   "rp": [
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  "KJM201": {
+   "draf": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "semakan": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "rp": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "KJM214": {
+   "draf": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "semakan": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "rp": [
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  "KJM230": {
+   "draf": [
+    true,
+    true,
+    true,
+    false
+   ],
+   "semakan": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "rp": [
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  "PGU110": {
+   "draf": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "semakan": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "rp": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "PGU125": {
+   "draf": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "semakan": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "rp": [
+    true,
+    true,
+    false,
+    false
+   ]
+  },
+  "PGU140": {
+   "draf": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "semakan": [
+    true,
+    true,
+    true,
+    false
+   ],
+   "rp": [
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  "BHS101": {
+   "draf": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "semakan": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "rp": [
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  "BHS120": {
+   "draf": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "semakan": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "rp": [
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  "BHS135": {
+   "draf": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "semakan": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "rp": [
+    false,
+    false,
+    false,
+    false
+   ]
+  }
+ },
+ "log": [
+  {
+   "masa": "2027-02-01T15:51:00",
+   "oleh": "Pn. Nurul Izzah",
+   "kod": "SAS101",
+   "lajur": "Status RP",
+   "dari": "Dalam proses",
+   "kepada": "Siap"
+  },
+  {
+   "masa": "2027-01-31T15:43:00",
+   "oleh": "Pn. Nurul Izzah",
+   "kod": "SAS115",
+   "lajur": "Status RP",
+   "dari": "Belum mula",
+   "kepada": "Dalam proses"
+  },
+  {
+   "masa": "2027-01-30T15:12:00",
+   "oleh": "En. Daniel Wong",
+   "kod": "KJM201",
+   "lajur": "Status RP",
+   "dari": "Dalam proses",
+   "kepada": "Siap"
+  },
+  {
+   "masa": "2027-01-30T10:48:00",
+   "oleh": "Pn. Nurul Izzah",
+   "kod": "SAS101",
+   "lajur": "Semak RP #4",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-30T10:45:00",
+   "oleh": "Pn. Nurul Izzah",
+   "kod": "SAS101",
+   "lajur": "Semak RP #3",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-30T10:42:00",
+   "oleh": "Pn. Nurul Izzah",
+   "kod": "SAS101",
+   "lajur": "Semak RP #2",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-30T10:39:00",
+   "oleh": "Pn. Nurul Izzah",
+   "kod": "SAS101",
+   "lajur": "Semak RP #1",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-29T15:40:00",
+   "oleh": "Dr. Aisyah Kamal",
+   "kod": "SAS115",
+   "lajur": "Status Semakan",
+   "dari": "Dalam proses",
+   "kepada": "Siap"
+  },
+  {
+   "masa": "2027-01-29T15:33:00",
+   "oleh": "Dr. Kumar Raj",
+   "kod": "PGU110",
+   "lajur": "Status RP",
+   "dari": "Dalam proses",
+   "kepada": "Siap"
+  },
+  {
+   "masa": "2027-01-28T15:49:00",
+   "oleh": "Cik Tan Mei Ling",
+   "kod": "KJM214",
+   "lajur": "Status Semakan",
+   "dari": "Dalam proses",
+   "kepada": "Perlu pindaan"
+  },
+  {
+   "masa": "2027-01-28T15:36:00",
+   "oleh": "En. Faris Halim",
+   "kod": "BHS101",
+   "lajur": "Status Semakan",
+   "dari": "Dalam proses",
+   "kepada": "Siap"
+  },
+  {
+   "masa": "2027-01-28T15:36:00",
+   "oleh": "Pn. Nurul Izzah",
+   "kod": "SAS101",
+   "lajur": "Status RP",
+   "dari": "Belum mula",
+   "kepada": "Dalam proses"
+  },
+  {
+   "masa": "2027-01-28T10:09:00",
+   "oleh": "En. Daniel Wong",
+   "kod": "KJM201",
+   "lajur": "Semak RP #4",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-28T10:06:00",
+   "oleh": "En. Daniel Wong",
+   "kod": "KJM201",
+   "lajur": "Semak RP #3",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-28T10:03:00",
+   "oleh": "En. Daniel Wong",
+   "kod": "KJM201",
+   "lajur": "Semak RP #2",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-28T10:00:00",
+   "oleh": "En. Daniel Wong",
+   "kod": "KJM201",
+   "lajur": "Semak RP #1",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-27T15:25:00",
+   "oleh": "Dr. Kumar Raj",
+   "kod": "PGU125",
+   "lajur": "Status RP",
+   "dari": "Belum mula",
+   "kepada": "Dalam proses"
+  },
+  {
+   "masa": "2027-01-27T10:37:00",
+   "oleh": "Dr. Aisyah Kamal",
+   "kod": "SAS115",
+   "lajur": "Semak Semakan #4",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-27T10:34:00",
+   "oleh": "Dr. Aisyah Kamal",
+   "kod": "SAS115",
+   "lajur": "Semak Semakan #3",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-27T10:31:00",
+   "oleh": "Dr. Aisyah Kamal",
+   "kod": "SAS115",
+   "lajur": "Semak Semakan #2",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-27T10:30:00",
+   "oleh": "Dr. Kumar Raj",
+   "kod": "PGU110",
+   "lajur": "Semak RP #4",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-27T10:28:00",
+   "oleh": "Dr. Aisyah Kamal",
+   "kod": "SAS115",
+   "lajur": "Semak Semakan #1",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-27T10:27:00",
+   "oleh": "Dr. Kumar Raj",
+   "kod": "PGU110",
+   "lajur": "Semak RP #3",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-27T10:24:00",
+   "oleh": "Dr. Kumar Raj",
+   "kod": "PGU110",
+   "lajur": "Semak RP #2",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-27T10:21:00",
+   "oleh": "Dr. Kumar Raj",
+   "kod": "PGU110",
+   "lajur": "Semak RP #1",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-26T15:57:00",
+   "oleh": "En. Daniel Wong",
+   "kod": "KJM201",
+   "lajur": "Status RP",
+   "dari": "Belum mula",
+   "kepada": "Dalam proses"
+  },
+  {
+   "masa": "2027-01-26T15:46:00",
+   "oleh": "Cik Tan Mei Ling",
+   "kod": "KJM214",
+   "lajur": "Status Semakan",
+   "dari": "Belum mula",
+   "kepada": "Dalam proses"
+  },
+  {
+   "masa": "2027-01-26T15:33:00",
+   "oleh": "Dr. Kumar Raj",
+   "kod": "SAS101",
+   "lajur": "Status Semakan",
+   "dari": "Dalam proses",
+   "kepada": "Siap"
+  },
+  {
+   "masa": "2027-01-26T10:33:00",
+   "oleh": "En. Faris Halim",
+   "kod": "BHS101",
+   "lajur": "Semak Semakan #4",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-26T10:30:00",
+   "oleh": "En. Faris Halim",
+   "kod": "BHS101",
+   "lajur": "Semak Semakan #3",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-26T10:27:00",
+   "oleh": "En. Faris Halim",
+   "kod": "BHS101",
+   "lajur": "Semak Semakan #2",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-26T10:24:00",
+   "oleh": "En. Faris Halim",
+   "kod": "BHS101",
+   "lajur": "Semak Semakan #1",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-25T15:25:00",
+   "oleh": "Dr. Aisyah Kamal",
+   "kod": "SAS115",
+   "lajur": "Status Semakan",
+   "dari": "Belum mula",
+   "kepada": "Dalam proses"
+  },
+  {
+   "masa": "2027-01-25T15:22:00",
+   "oleh": "Pn. Liyana Omar",
+   "kod": "PGU125",
+   "lajur": "Status Semakan",
+   "dari": "Dalam proses",
+   "kepada": "Siap"
+  },
+  {
+   "masa": "2027-01-25T15:18:00",
+   "oleh": "Dr. Kumar Raj",
+   "kod": "PGU110",
+   "lajur": "Status RP",
+   "dari": "Belum mula",
+   "kepada": "Dalam proses"
+  },
+  {
+   "masa": "2027-01-25T15:14:00",
+   "oleh": "Pn. Rosnah Ismail",
+   "kod": "PGU140",
+   "lajur": "Status Semakan",
+   "dari": "Belum mula",
+   "kepada": "Dalam proses"
+  },
+  {
+   "masa": "2027-01-24T15:54:00",
+   "oleh": "En. Zulkifli Ahmad",
+   "kod": "KJM201",
+   "lajur": "Status Semakan",
+   "dari": "Dalam proses",
+   "kepada": "Siap"
+  },
+  {
+   "masa": "2027-01-24T15:43:00",
+   "oleh": "En. Zulkifli Ahmad",
+   "kod": "KJM214",
+   "lajur": "Status Draf",
+   "dari": "Dalam proses",
+   "kepada": "Siap"
+  },
+  {
+   "masa": "2027-01-24T15:32:00",
+   "oleh": "En. Faris Halim",
+   "kod": "SAS130",
+   "lajur": "Status Semakan",
+   "dari": "Belum mula",
+   "kepada": "Dalam proses"
+  },
+  {
+   "masa": "2027-01-24T15:21:00",
+   "oleh": "En. Faris Halim",
+   "kod": "BHS101",
+   "lajur": "Status Semakan",
+   "dari": "Belum mula",
+   "kepada": "Dalam proses"
+  },
+  {
+   "masa": "2027-01-24T10:30:00",
+   "oleh": "Dr. Kumar Raj",
+   "kod": "SAS101",
+   "lajur": "Semak Semakan #4",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-24T10:27:00",
+   "oleh": "Dr. Kumar Raj",
+   "kod": "SAS101",
+   "lajur": "Semak Semakan #3",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-24T10:24:00",
+   "oleh": "Dr. Kumar Raj",
+   "kod": "SAS101",
+   "lajur": "Semak Semakan #2",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-24T10:21:00",
+   "oleh": "Dr. Kumar Raj",
+   "kod": "SAS101",
+   "lajur": "Semak Semakan #1",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-23T15:31:00",
+   "oleh": "Dr. Hafiz Nordin",
+   "kod": "BHS120",
+   "lajur": "Status Semakan",
+   "dari": "Dalam proses",
+   "kepada": "Perlu pindaan"
+  },
+  {
+   "masa": "2027-01-23T15:22:00",
+   "oleh": "En. Faris Halim",
+   "kod": "SAS115",
+   "lajur": "Status Draf",
+   "dari": "Dalam proses",
+   "kepada": "Siap"
+  },
+  {
+   "masa": "2027-01-23T15:15:00",
+   "oleh": "Pn. Rosnah Ismail",
+   "kod": "PGU110",
+   "lajur": "Status Semakan",
+   "dari": "Dalam proses",
+   "kepada": "Siap"
+  },
+  {
+   "masa": "2027-01-23T15:11:00",
+   "oleh": "Pn. Liyana Omar",
+   "kod": "PGU140",
+   "lajur": "Status Draf",
+   "dari": "Dalam proses",
+   "kepada": "Siap"
+  },
+  {
+   "masa": "2027-01-23T10:19:00",
+   "oleh": "Pn. Liyana Omar",
+   "kod": "PGU125",
+   "lajur": "Semak Semakan #4",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-23T10:16:00",
+   "oleh": "Pn. Liyana Omar",
+   "kod": "PGU125",
+   "lajur": "Semak Semakan #3",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-23T10:13:00",
+   "oleh": "Pn. Liyana Omar",
+   "kod": "PGU125",
+   "lajur": "Semak Semakan #2",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-23T10:10:00",
+   "oleh": "Pn. Liyana Omar",
+   "kod": "PGU125",
+   "lajur": "Semak Semakan #1",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-22T15:29:00",
+   "oleh": "Dr. Kumar Raj",
+   "kod": "SAS130",
+   "lajur": "Status Draf",
+   "dari": "Dalam proses",
+   "kepada": "Siap"
+  },
+  {
+   "masa": "2027-01-22T15:18:00",
+   "oleh": "Dr. Hafiz Nordin",
+   "kod": "BHS101",
+   "lajur": "Status Draf",
+   "dari": "Dalam proses",
+   "kepada": "Siap"
+  },
+  {
+   "masa": "2027-01-22T15:18:00",
+   "oleh": "Dr. Kumar Raj",
+   "kod": "SAS101",
+   "lajur": "Status Semakan",
+   "dari": "Belum mula",
+   "kepada": "Dalam proses"
+  },
+  {
+   "masa": "2027-01-22T10:51:00",
+   "oleh": "En. Zulkifli Ahmad",
+   "kod": "KJM201",
+   "lajur": "Semak Semakan #4",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-22T10:48:00",
+   "oleh": "En. Zulkifli Ahmad",
+   "kod": "KJM201",
+   "lajur": "Semak Semakan #3",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-22T10:45:00",
+   "oleh": "En. Zulkifli Ahmad",
+   "kod": "KJM201",
+   "lajur": "Semak Semakan #2",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-22T10:42:00",
+   "oleh": "En. Zulkifli Ahmad",
+   "kod": "KJM201",
+   "lajur": "Semak Semakan #1",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-22T10:40:00",
+   "oleh": "En. Zulkifli Ahmad",
+   "kod": "KJM214",
+   "lajur": "Semak Draf #4",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-22T10:37:00",
+   "oleh": "En. Zulkifli Ahmad",
+   "kod": "KJM214",
+   "lajur": "Semak Draf #3",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-22T10:34:00",
+   "oleh": "En. Zulkifli Ahmad",
+   "kod": "KJM214",
+   "lajur": "Semak Draf #2",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-22T10:31:00",
+   "oleh": "En. Zulkifli Ahmad",
+   "kod": "KJM214",
+   "lajur": "Semak Draf #1",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-21T15:28:00",
+   "oleh": "Dr. Hafiz Nordin",
+   "kod": "BHS120",
+   "lajur": "Status Semakan",
+   "dari": "Belum mula",
+   "kepada": "Dalam proses"
+  },
+  {
+   "masa": "2027-01-21T15:07:00",
+   "oleh": "Pn. Liyana Omar",
+   "kod": "PGU125",
+   "lajur": "Status Semakan",
+   "dari": "Belum mula",
+   "kepada": "Dalam proses"
+  },
+  {
+   "masa": "2027-01-21T10:59:00",
+   "oleh": "Pn. Liyana Omar",
+   "kod": "PGU140",
+   "lajur": "Semak Draf #1",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-21T10:19:00",
+   "oleh": "En. Faris Halim",
+   "kod": "SAS115",
+   "lajur": "Semak Draf #4",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-21T10:16:00",
+   "oleh": "En. Faris Halim",
+   "kod": "SAS115",
+   "lajur": "Semak Draf #3",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-21T10:13:00",
+   "oleh": "En. Faris Halim",
+   "kod": "SAS115",
+   "lajur": "Semak Draf #2",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-21T10:12:00",
+   "oleh": "Pn. Rosnah Ismail",
+   "kod": "PGU110",
+   "lajur": "Semak Semakan #4",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-21T10:10:00",
+   "oleh": "En. Faris Halim",
+   "kod": "SAS115",
+   "lajur": "Semak Draf #1",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-21T10:09:00",
+   "oleh": "Pn. Rosnah Ismail",
+   "kod": "PGU110",
+   "lajur": "Semak Semakan #3",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-21T10:08:00",
+   "oleh": "Pn. Liyana Omar",
+   "kod": "PGU140",
+   "lajur": "Semak Draf #4",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-21T10:06:00",
+   "oleh": "Pn. Rosnah Ismail",
+   "kod": "PGU110",
+   "lajur": "Semak Semakan #2",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-21T10:05:00",
+   "oleh": "Pn. Liyana Omar",
+   "kod": "PGU140",
+   "lajur": "Semak Draf #3",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-21T10:03:00",
+   "oleh": "Pn. Rosnah Ismail",
+   "kod": "PGU110",
+   "lajur": "Semak Semakan #1",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-21T10:02:00",
+   "oleh": "Pn. Liyana Omar",
+   "kod": "PGU140",
+   "lajur": "Semak Draf #2",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-20T15:39:00",
+   "oleh": "En. Zulkifli Ahmad",
+   "kod": "KJM201",
+   "lajur": "Status Semakan",
+   "dari": "Belum mula",
+   "kepada": "Dalam proses"
+  },
+  {
+   "masa": "2027-01-20T15:28:00",
+   "oleh": "En. Zulkifli Ahmad",
+   "kod": "KJM214",
+   "lajur": "Status Draf",
+   "dari": "Belum mula",
+   "kepada": "Dalam proses"
+  },
+  {
+   "masa": "2027-01-20T15:15:00",
+   "oleh": "Dr. Aisyah Kamal",
+   "kod": "SAS101",
+   "lajur": "Status Draf",
+   "dari": "Dalam proses",
+   "kepada": "Siap"
+  },
+  {
+   "masa": "2027-01-20T10:26:00",
+   "oleh": "Dr. Kumar Raj",
+   "kod": "SAS130",
+   "lajur": "Semak Draf #4",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-20T10:23:00",
+   "oleh": "Dr. Kumar Raj",
+   "kod": "SAS130",
+   "lajur": "Semak Draf #3",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-20T10:20:00",
+   "oleh": "Dr. Kumar Raj",
+   "kod": "SAS130",
+   "lajur": "Semak Draf #2",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-20T10:17:00",
+   "oleh": "Dr. Kumar Raj",
+   "kod": "SAS130",
+   "lajur": "Semak Draf #1",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-20T10:15:00",
+   "oleh": "Dr. Hafiz Nordin",
+   "kod": "BHS101",
+   "lajur": "Semak Draf #4",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-20T10:12:00",
+   "oleh": "Dr. Hafiz Nordin",
+   "kod": "BHS101",
+   "lajur": "Semak Draf #3",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-20T10:09:00",
+   "oleh": "Dr. Hafiz Nordin",
+   "kod": "BHS101",
+   "lajur": "Semak Draf #2",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-20T10:06:00",
+   "oleh": "Dr. Hafiz Nordin",
+   "kod": "BHS101",
+   "lajur": "Semak Draf #1",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-19T15:56:00",
+   "oleh": "Pn. Liyana Omar",
+   "kod": "PGU140",
+   "lajur": "Status Draf",
+   "dari": "Belum mula",
+   "kepada": "Dalam proses"
+  },
+  {
+   "masa": "2027-01-19T15:25:00",
+   "oleh": "En. Faris Halim",
+   "kod": "BHS120",
+   "lajur": "Status Draf",
+   "dari": "Dalam proses",
+   "kepada": "Siap"
+  },
+  {
+   "masa": "2027-01-19T15:07:00",
+   "oleh": "En. Faris Halim",
+   "kod": "SAS115",
+   "lajur": "Status Draf",
+   "dari": "Belum mula",
+   "kepada": "Dalam proses"
+  },
+  {
+   "masa": "2027-01-19T15:04:00",
+   "oleh": "Pn. Rosnah Ismail",
+   "kod": "PGU125",
+   "lajur": "Status Draf",
+   "dari": "Dalam proses",
+   "kepada": "Siap"
+  },
+  {
+   "masa": "2027-01-19T15:00:00",
+   "oleh": "Pn. Rosnah Ismail",
+   "kod": "PGU110",
+   "lajur": "Status Semakan",
+   "dari": "Belum mula",
+   "kepada": "Dalam proses"
+  },
+  {
+   "masa": "2027-01-18T15:36:00",
+   "oleh": "Cik Tan Mei Ling",
+   "kod": "KJM201",
+   "lajur": "Status Draf",
+   "dari": "Dalam proses",
+   "kepada": "Siap"
+  },
+  {
+   "masa": "2027-01-18T15:35:00",
+   "oleh": "Cik Tan Mei Ling",
+   "kod": "KJM230",
+   "lajur": "Status Draf",
+   "dari": "Belum mula",
+   "kepada": "Dalam proses"
+  },
+  {
+   "masa": "2027-01-18T15:14:00",
+   "oleh": "Dr. Kumar Raj",
+   "kod": "SAS130",
+   "lajur": "Status Draf",
+   "dari": "Belum mula",
+   "kepada": "Dalam proses"
+  },
+  {
+   "masa": "2027-01-18T15:03:00",
+   "oleh": "Dr. Hafiz Nordin",
+   "kod": "BHS101",
+   "lajur": "Status Draf",
+   "dari": "Belum mula",
+   "kepada": "Dalam proses"
+  },
+  {
+   "masa": "2027-01-18T10:12:00",
+   "oleh": "Dr. Aisyah Kamal",
+   "kod": "SAS101",
+   "lajur": "Semak Draf #4",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-18T10:09:00",
+   "oleh": "Dr. Aisyah Kamal",
+   "kod": "SAS101",
+   "lajur": "Semak Draf #3",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-18T10:06:00",
+   "oleh": "Dr. Aisyah Kamal",
+   "kod": "SAS101",
+   "lajur": "Semak Draf #2",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-18T10:03:00",
+   "oleh": "Dr. Aisyah Kamal",
+   "kod": "SAS101",
+   "lajur": "Semak Draf #1",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-17T15:57:00",
+   "oleh": "Pn. Liyana Omar",
+   "kod": "PGU110",
+   "lajur": "Status Draf",
+   "dari": "Dalam proses",
+   "kepada": "Siap"
+  },
+  {
+   "masa": "2027-01-17T10:58:00",
+   "oleh": "Pn. Rosnah Ismail",
+   "kod": "PGU125",
+   "lajur": "Semak Draf #3",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-17T10:55:00",
+   "oleh": "Pn. Rosnah Ismail",
+   "kod": "PGU125",
+   "lajur": "Semak Draf #2",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-17T10:52:00",
+   "oleh": "Pn. Rosnah Ismail",
+   "kod": "PGU125",
+   "lajur": "Semak Draf #1",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-17T10:22:00",
+   "oleh": "En. Faris Halim",
+   "kod": "BHS120",
+   "lajur": "Semak Draf #4",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-17T10:19:00",
+   "oleh": "En. Faris Halim",
+   "kod": "BHS120",
+   "lajur": "Semak Draf #3",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-17T10:16:00",
+   "oleh": "En. Faris Halim",
+   "kod": "BHS120",
+   "lajur": "Semak Draf #2",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-17T10:13:00",
+   "oleh": "En. Faris Halim",
+   "kod": "BHS120",
+   "lajur": "Semak Draf #1",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-17T10:01:00",
+   "oleh": "Pn. Rosnah Ismail",
+   "kod": "PGU125",
+   "lajur": "Semak Draf #4",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-16T15:00:00",
+   "oleh": "Dr. Aisyah Kamal",
+   "kod": "SAS101",
+   "lajur": "Status Draf",
+   "dari": "Belum mula",
+   "kepada": "Dalam proses"
+  },
+  {
+   "masa": "2027-01-16T10:33:00",
+   "oleh": "Cik Tan Mei Ling",
+   "kod": "KJM201",
+   "lajur": "Semak Draf #4",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-16T10:30:00",
+   "oleh": "Cik Tan Mei Ling",
+   "kod": "KJM201",
+   "lajur": "Semak Draf #3",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-16T10:27:00",
+   "oleh": "Cik Tan Mei Ling",
+   "kod": "KJM201",
+   "lajur": "Semak Draf #2",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-16T10:24:00",
+   "oleh": "Cik Tan Mei Ling",
+   "kod": "KJM201",
+   "lajur": "Semak Draf #1",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-15T15:49:00",
+   "oleh": "Pn. Rosnah Ismail",
+   "kod": "PGU125",
+   "lajur": "Status Draf",
+   "dari": "Belum mula",
+   "kepada": "Dalam proses"
+  },
+  {
+   "masa": "2027-01-15T15:10:00",
+   "oleh": "En. Faris Halim",
+   "kod": "BHS120",
+   "lajur": "Status Draf",
+   "dari": "Belum mula",
+   "kepada": "Dalam proses"
+  },
+  {
+   "masa": "2027-01-15T10:54:00",
+   "oleh": "Pn. Liyana Omar",
+   "kod": "PGU110",
+   "lajur": "Semak Draf #4",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-15T10:51:00",
+   "oleh": "Pn. Liyana Omar",
+   "kod": "PGU110",
+   "lajur": "Semak Draf #3",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-15T10:48:00",
+   "oleh": "Pn. Liyana Omar",
+   "kod": "PGU110",
+   "lajur": "Semak Draf #2",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-15T10:45:00",
+   "oleh": "Pn. Liyana Omar",
+   "kod": "PGU110",
+   "lajur": "Semak Draf #1",
+   "dari": "FALSE",
+   "kepada": "TRUE"
+  },
+  {
+   "masa": "2027-01-14T15:21:00",
+   "oleh": "Cik Tan Mei Ling",
+   "kod": "KJM201",
+   "lajur": "Status Draf",
+   "dari": "Belum mula",
+   "kepada": "Dalam proses"
+  },
+  {
+   "masa": "2027-01-13T15:42:00",
+   "oleh": "Pn. Liyana Omar",
+   "kod": "PGU110",
+   "lajur": "Status Draf",
+   "dari": "Belum mula",
+   "kepada": "Dalam proses"
+  }
+ ]
+}
