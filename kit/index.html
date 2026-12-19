@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roster Kit · Papan pemuka kemajuan peperiksaan</title>
+<meta name="description" content="Papan pemuka roster AJK peperiksaan: kemajuan setiap kursus, amaran automatik, senarai semak kualiti dan jejak audit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#kandungan">Langkau ke kandungan</a>
+<div class="wrap" id="kandungan">
+
+<header class="top">
+  <div class="top-l">
+    <div class="eyebrow">Roster Kit · Papan pemuka kemajuan</div>
+    <h1 id="tajuk">Memuatkan…</h1>
+    <p class="muted" id="nota"></p>
+  </div>
+  <div class="top-r">
+    <div class="seg" role="group" aria-label="Mod paparan">
+      <button type="button" id="btn-biasa" aria-pressed="true">Mod biasa</button>
+      <button type="button" id="btn-anon" aria-pressed="false">Mod demo tanpa nama</button>
+    </div>
+    <div class="pills">
+      <span class="pill" id="pill-sumber"></span>
+      <span class="pill" id="pill-masa"></span>
+    </div>
+  </div>
+</header>
+
+<div id="ralat" class="ralat" hidden></div>
+
+<section class="hebahan" id="hebahan" aria-label="Hebahan daripada lead" hidden></section>
+
+<div class="anon-nota" id="anon-nota" hidden><b>Mod demo tanpa nama aktif.</b> Nama diganti dengan kod (Ahli-01, Ahli-02 dan seterusnya) supaya papan pemuka boleh dipamer di skrin awam.</div>
+
+<section class="kpi" id="kpi" aria-label="Ringkasan"></section>
+
+<section class="card" aria-labelledby="h-masa">
+  <div class="card-h">
+    <h2 id="h-masa">Garis masa dan tarikh penting</h2>
+    <span class="muted sm">Isi bar = peratus kursus yang siap peringkat itu.</span>
+  </div>
+  <div class="scroll-x"><div class="gantt" id="gantt"></div></div>
+</section>
+
+<div class="row">
+  <section class="card grow2" aria-labelledby="h-jabatan">
+    <div class="card-h">
+      <h2 id="h-jabatan">Peratus siap mengikut jabatan</h2>
+      <span class="muted sm">Klik jabatan untuk tapis jadual</span>
+    </div>
+    <div class="stack" id="jabatan"></div>
+    <button type="button" class="btn-ghost" id="btn-semua">Papar semua jabatan</button>
+  </section>
+
+  <section class="card grow1" aria-labelledby="h-peranan">
+    <h2 id="h-peranan">Menunggu tindakan siapa?</h2>
+    <div class="roles" role="group" aria-label="Pilih peranan" id="peranan-btn"></div>
+    <p class="sm" id="peranan-nota"></p>
+    <div class="stack-sm" id="peranan"></div>
+  </section>
+</div>
+
+<div class="row">
+  <section class="card grow1" aria-labelledby="h-amaran">
+    <h2 id="h-amaran">Amaran automatik</h2>
+    <p class="rule sm" id="peraturan"></p>
+    <div class="stack-sm" id="amaran"></div>
+  </section>
+
+  <section class="card grow1" aria-labelledby="h-gate">
+    <h2 id="h-gate">Senarai semak kualiti (quality gate)</h2>
+    <p class="sm muted">Status tidak boleh ditukar kepada <b>Siap</b> selagi semua item senarai semak peringkat itu belum ditanda. Item yang paling kerap tertinggal ditunjukkan di bawah.</p>
+    <div class="stack" id="gate"></div>
+  </section>
+</div>
+
+<section class="card" aria-labelledby="h-jadual">
+  <div class="card-h">
+    <h2 id="h-jadual">Status setiap kursus</h2>
+    <span class="sm muted">Menunjukkan: <b class="ink" id="tapis-label"></b></span>
+  </div>
+  <p class="sm muted">Klik kod kursus untuk lihat senarai semak dan jejak audit kursus itu.</p>
+  <div class="scroll-x">
+    <table class="tbl">
+      <thead><tr>
+        <th scope="col">Kursus</th><th scope="col">AJK (draf)</th><th scope="col">Vetter (semakan)</th><th scope="col">RP (pengesahan)</th><th scope="col">Tarikh akhir peringkat</th><th scope="col">Kemas kini</th>
+      </tr></thead>
+      <tbody id="jadual"></tbody>
+    </table>
+  </div>
+  <div class="legend" id="legend"></div>
+</section>
+
+<div class="row">
+  <section class="card grow1" aria-labelledby="h-log">
+    <div class="card-h">
+      <h2 id="h-log">Jejak audit terkini</h2>
+      <button type="button" class="btn-ghost sm-btn" id="btn-log-csv">Muat turun log penuh (CSV)</button>
+    </div>
+    <p class="sm muted">Setiap perubahan status dan tanda senarai semak direkod secara automatik oleh Apps Script dalam tab Log. Tiada siapa perlu menulisnya.</p>
+    <div id="log"></div>
+  </section>
+
+  <section class="card dark grow1" aria-labelledby="h-rahsia">
+    <h2 id="h-rahsia">Tidak dipaparkan di halaman ini</h2>
+    <ul>
+      <li>Pautan fail kertas soalan dan skema jawapan</li>
+      <li>Ulasan Vetter dan catatan RP</li>
+      <li>Emel dan nombor telefon ahli</li>
+    </ul>
+    <p class="sm">Semua ini kekal dalam tab Sheet yang dikongsi terhad. Apps Script hanya menghantar lajur status, senarai semak dan log kepada halaman ini.</p>
+  </section>
+</div>
+
+<footer class="foot">
+  <span>Roster Kit · kit sumber terbuka untuk jawatankuasa peperiksaan</span>
+  <span id="foot-sumber"></span>
+</footer>
+</div>
+
+<dialog id="dlg" aria-labelledby="dlg-h">
+  <div class="dlg-in">
+    <div class="card-h">
+      <h2 id="dlg-h"></h2>
+      <button type="button" class="btn-ghost sm-btn" id="dlg-tutup">Tutup</button>
+    </div>
+    <div id="dlg-body"></div>
+  </div>
+</dialog>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
