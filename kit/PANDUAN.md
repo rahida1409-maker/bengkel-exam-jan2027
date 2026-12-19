@@ -8,7 +8,7 @@ Kit ini ada tiga bahagian:
 |---|---|---|
 | Papan pemuka | `index.html`, `app.js`, `style.css`, `config.js` | Halaman web statik (GitHub Pages). Membaca data dan memaparkan kemajuan. |
 | Google Sheet | `templat/*.csv` | Tempat semua orang mengemas kini status. |
-| Apps Script | `apps-script/Kod.gs` | Senarai semak kualiti, jejak audit, emel automatik dan sambungan ke papan pemuka. |
+| Apps Script | `apps-script/Kod.gs`, `apps-script/Papan.html` | Senarai semak kualiti, jejak audit, emel automatik, dan Web App yang memaparkan papan pemuka. |
 
 Tanpa sebarang tetapan, papan pemuka memaparkan **data demo** (`data/demo.json`). Semua nama, kursus dan angka dalam data demo adalah rekaan.
 
@@ -65,18 +65,25 @@ Nama dalam lajur AJK, Vetter dan RP di tab Status mesti sama dengan lajur Nama d
 4. Kongsi Sheet sebagai **Editor** kepada semua ahli dalam tab Peranan. Perlindungan memastikan setiap orang hanya boleh edit bahagian sendiri.
 5. Jika kursus baharu ditambah, pilih **Roster Kit > 2. Jana baris senarai semak**.
 
-### 4. Terbitkan Web App untuk papan pemuka
+### 4. Terbitkan Web App
 
-1. Dalam Apps Script, pilih **Deploy > New deployment > Web app**.
-2. *Execute as*: **Me**. *Who has access*: **Anyone**.
-3. Salin URL yang berakhir dengan `/exec`.
-4. Buka `config.js` dan tampal URL itu pada `sumberUrl`.
+Dalam Apps Script, tambah fail HTML baharu: **+ > HTML**, namakan `Papan` (tanpa .html), padam isinya, dan tampal seluruh kandungan `apps-script/Papan.html`. Simpan.
 
-Web App hanya menghantar data dalam jadual "Dihantar ke papan pemuka? Ya" di atas. Ingat bahawa tab Status dan Log mengandungi nama ahli, jadi sesiapa yang tahu URL boleh membaca nama-nama ini. Untuk pameran awam, gunakan data demo atau mod tanpa nama.
+Kemudian pilih **Deploy > New deployment > Web app**, *Execute as*: **Me**, dan pilih satu daripada dua cara:
 
-### 5. Terbitkan papan pemuka
+**Cara A: staf organisasi sahaja (disyorkan untuk data sebenar).** *Who has access*: **Anyone within [organisasi anda]**. Buka URL `/exec` itu: papan pemuka penuh dipaparkan terus oleh Apps Script dengan data langsung daripada Sheet. Hanya staf yang log masuk dengan akaun organisasi boleh melihatnya. Kongsi URL ini dengan AJK, Vetter dan RP.
 
-Folder `kit/` boleh dihoskan di GitHub Pages bersama repo ini (alamat `.../kit/`) atau disalin ke repo sendiri. Tiada pelayan atau pangkalan data diperlukan.
+**Cara B: halaman awam di GitHub Pages.** *Who has access*: **Anyone**. Salin URL `/exec`, tambah `?format=json` di hujungnya, dan tampal pada `sumberUrl` dalam `config.js`. Sesetengah organisasi (contohnya akaun universiti) tidak membenarkan pilihan "Anyone"; jika begitu, gunakan Cara A.
+
+Selepas mengubah kod Apps Script, pilih **Deploy > Manage deployments > Edit > Version: New version > Deploy** supaya URL yang sama memaparkan versi baharu.
+
+Dalam kedua-dua cara, Web App hanya menghantar data dalam jadual "Dihantar ke papan pemuka? Ya" di atas. Tab Status dan Log mengandungi nama ahli. Untuk pameran awam, gunakan data demo atau mod tanpa nama.
+
+### 5. Terbitkan halaman demo
+
+Folder `kit/` boleh dihoskan di GitHub Pages bersama repo ini (alamat `.../kit/`) atau disalin ke repo sendiri. Tanpa `sumberUrl`, halaman ini memaparkan data demo rekaan, sesuai untuk pameran dan penilaian. Tiada pelayan atau pangkalan data diperlukan.
+
+`apps-script/Papan.html` dijana daripada `index.html`, `style.css`, `config.js` dan `app.js`. Selepas mengubah mana-mana fail itu, jalankan `node tools/bina-papan.js` dalam folder `kit/`.
 
 ## Perkara yang perlu diketahui
 

@@ -274,7 +274,25 @@ function notify(stage, to, rec) {
 }
 
 // ---------------------------------------------------------------- web app
-function doGet() {
+/**
+ * Web App.
+ *  - Tanpa parameter: papan pemuka penuh (Papan.html) dengan data Sheet dibenamkan.
+ *    Sesuai apabila akses dihadkan kepada staf organisasi (contohnya "Anyone within UiTM").
+ *  - ?format=json: JSON sahaja, untuk papan pemuka di GitHub Pages (perlu akses "Anyone").
+ */
+function doGet(e) {
+  var data = bacaData();
+  if (e && e.parameter && e.parameter.format === "json") {
+    return ContentService.createTextOutput(JSON.stringify(data)).setMimeType(ContentService.MimeType.JSON);
+  }
+  var t = HtmlService.createTemplateFromFile("Papan");
+  t.dataJson = JSON.stringify(data).replace(/</g, "\\u003c");
+  return t.evaluate()
+    .setTitle("Roster Kit · Papan pemuka")
+    .addMetaTag("viewport", "width=device-width, initial-scale=1");
+}
+
+function bacaData() {
   var ss = SpreadsheetApp.getActive();
   var tet = {};
   values(ss.getSheetByName(TAB.tetapan)).forEach(function (r) { tet[norm(r[0])] = r[1]; });
@@ -311,7 +329,7 @@ function doGet() {
     log: values(ss.getSheetByName(TAB.log)).slice(-500).reverse()
       .map(function (r) { return { masa: iso(r[0]), oleh: str(r[1]), kod: str(r[2]), lajur: str(r[3]), dari: str(r[4]), kepada: str(r[5]) }; })
   };
-  return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON);
+  return out;
 }
 
 // ---------------------------------------------------------------- helpers

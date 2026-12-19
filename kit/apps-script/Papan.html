@@ -1,0 +1,767 @@
+<!-- Fail ini dijana oleh tools/bina-papan.js. Jangan edit dengan tangan. -->
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>Roster Kit · Papan pemuka kemajuan peperiksaan</title>
+<meta name="description" content="Papan pemuka roster AJK peperiksaan: kemajuan setiap kursus, amaran automatik, senarai semak kualiti dan jejak audit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+:root{
+  --bg:#F5F6F8; --surface:#FFFFFF; --ink:#16181D; --ink2:#3A3F4B; --muted:#5B6170;
+  --line:#DCE0E7; --line2:#ECEEF2; --accent:#1D4ED8; --accent-ink:#1E3A8A; --accent-soft:#DCE6FF;
+  --warn-ink:#8A3306; --warn-bg:#FFF7F2; --warn-line:#F5C9AE;
+  --late-bg:#FDE2E1; --late-ink:#8F1D1D;
+  --amend-bg:#EDE4FF; --amend-ink:#4C1D95;
+  --prog-bg:#FFF1D6; --prog-ink:#7A4F00;
+  --f-head:"Space Grotesk",Inter,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.5}
+a{color:var(--accent)}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;padding:8px 12px;border-radius:8px}
+.skip:focus{left:8px;z-index:9}
+.wrap{max-width:1200px;margin:0 auto;padding:32px 20px 48px;display:flex;flex-direction:column;gap:24px}
+h1,h2{font-family:var(--f-head);margin:0;line-height:1.15}
+h1{font-size:clamp(26px,4vw,34px)}
+h2{font-size:20px}
+p{margin:0}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.muted{color:var(--muted)} .ink{color:var(--ink)} .sm{font-size:13px}
+.top{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:flex-end;justify-content:space-between}
+.top-l{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1 1 420px}
+.top-r{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.seg{display:flex;background:#E6E9EF;border-radius:12px;padding:4px;gap:4px}
+.seg button{border:none;border-radius:9px;padding:10px 16px;min-height:44px;font-size:14px;font-weight:600;background:transparent;color:var(--ink2)}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(22,24,29,.12)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;font-size:13px}
+.pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--ink2)}
+.pill b{color:var(--ink)}
+.ralat{background:var(--late-bg);color:var(--late-ink);border-radius:12px;padding:12px 16px;font-size:14px}
+.hebahan{background:var(--ink);color:#F5F6F8;border-radius:14px;padding:14px 18px;display:flex;flex-direction:column;gap:8px}
+.hebahan .h-item{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline}
+.hebahan .h-tag{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#FFC58A}
+.anon-nota{background:#E0E8FF;color:var(--accent-ink);border-radius:12px;padding:12px 16px;font-size:14px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+.k{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:4px}
+.k .l{font-size:13px;color:var(--muted);font-weight:500}
+.k .v{font-family:var(--f-head);font-size:36px;font-weight:700;line-height:1.1}
+.k .v small{font-size:18px;color:var(--muted);font-weight:500}
+.k .s{font-size:13px;color:var(--muted)}
+.k.amend{background:#F1EBFF;border-color:#D5C6F7}.k.amend *{color:var(--amend-ink)!important}
+.k.late{background:#FFEDE3;border-color:var(--warn-line)}.k.late *{color:var(--warn-ink)!important}
+.bar{height:8px;background:var(--line2);border-radius:999px;overflow:hidden}
+.bar>span{display:block;height:100%;background:var(--accent);border-radius:999px}
+.bar.lg{height:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.card.dark{background:var(--ink);color:#F5F6F8;border-color:var(--ink)}
+.card.dark ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:14px;color:#D5D9E1}
+.card.dark .sm{color:#B9BFCA}
+.card-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px}
+.row{display:flex;flex-wrap:wrap;gap:24px;align-items:stretch}
+.grow2{flex:999 1 520px}.grow1{flex:1 1 340px}
+.stack{display:flex;flex-direction:column;gap:10px}
+.stack-sm{display:flex;flex-direction:column;gap:8px}
+.scroll-x{overflow-x:auto}
+/* gantt */
+.gantt{min-width:760px;position:relative}
+.g-head,.g-row{display:grid;grid-template-columns:210px minmax(0,1fr)}
+.g-head{border-bottom:1px solid var(--line);font-size:12px;color:var(--muted);font-weight:500}
+.g-head>span:first-child{font-weight:600;text-transform:uppercase;letter-spacing:.05em;padding:6px 0}
+.g-ticks{position:relative;height:30px}
+.g-ticks span{position:absolute;top:6px;white-space:nowrap}
+.g-row{min-height:46px;border-bottom:1px solid var(--line2)}
+.g-name{display:flex;flex-direction:column;justify-content:center;font-size:14px}
+.g-name b{font-weight:600}.g-name span{font-size:12px;color:var(--muted)}
+.g-track{position:relative}
+.g-bar{position:absolute;top:11px;height:24px;border-radius:6px;overflow:hidden;background:var(--accent-soft)}
+.g-bar>span{display:block;height:100%;background:var(--accent)}
+.g-pct{position:absolute;top:13px;font-size:12px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.g-ms{position:absolute;top:15px;width:14px;height:14px;background:var(--ink);transform:translateX(-50%) rotate(45deg)}
+.g-today{position:absolute;top:0;bottom:0;width:2px;background:#C2410C}
+.g-today-l{position:absolute;bottom:-20px;font-size:12px;font-weight:700;color:#9A3412;white-space:nowrap}
+.gantt-pad{padding-bottom:22px}
+/* dept */
+.dept{display:flex;flex-direction:column;gap:8px;width:100%;text-align:left;padding:12px 16px;border-radius:12px;color:var(--ink);font-size:15px;background:#fff;border:2px solid var(--line2)}
+.dept[aria-pressed="true"]{background:#F0F4FF;border-color:var(--accent)}
+.dept .t{display:flex;justify-content:space-between;gap:12px}
+.dept .t span{color:var(--ink2)}
+.dept .m{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted)}
+.ok{color:var(--accent-ink);font-weight:600}.bad{color:var(--warn-ink);font-weight:600}
+.btn-ghost{align-self:flex-start;background:none;border:1px solid #C9CED8;border-radius:10px;padding:10px 16px;min-height:44px;font-size:14px;color:var(--ink)}
+.sm-btn{min-height:40px;padding:8px 12px;font-size:13px}
+.roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.roles button{min-height:44px;border-radius:10px;font-size:14px;font-weight:600;background:#fff;color:var(--ink);border:1px solid #C9CED8}
+.roles button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.item{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.item .t{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.item .d{font-size:13px;color:var(--ink2)}
+.item.warn{border-color:var(--warn-line);background:var(--warn-bg)}
+.item.warn .k2{font-size:12px;font-weight:700;color:var(--warn-ink);white-space:nowrap}
+.rule{color:var(--ink2);background:var(--bg);border-radius:10px;padding:10px 12px}
+.chip{flex:none;display:inline-block;padding:1px 8px;border-radius:999px;font-weight:600;font-size:12px;white-space:nowrap}
+.c-siap{background:var(--accent-soft);color:var(--accent-ink)}
+.c-proses{background:var(--prog-bg);color:var(--prog-ink)}
+.c-belum{background:var(--line2);color:var(--ink2)}
+.c-pindaan{background:var(--amend-bg);color:var(--amend-ink)}
+.c-lewat{background:var(--late-bg);color:var(--late-ink)}
+/* gate */
+.gate{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.gate .t{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.gate ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px;font-size:13px}
+.gate li{display:grid;grid-template-columns:minmax(0,1fr) 90px 44px;gap:8px;align-items:center;color:var(--ink2)}
+.gate li .n{text-align:right;font-variant-numeric:tabular-nums}
+.gate li.low{color:var(--warn-ink);font-weight:600}
+/* table */
+.tbl{width:100%;min-width:900px;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em;padding:8px 10px;border-bottom:1px solid var(--line);font-weight:600}
+.tbl td{padding:10px;border-bottom:1px solid var(--line2);vertical-align:top}
+.tbl td .who{font-size:13px;color:var(--muted)}
+.tbl td .gk{font-size:12px;color:var(--muted);margin-left:6px;font-variant-numeric:tabular-nums}
+.tbl td .gk.full{color:var(--accent-ink)}
+.linkbtn{background:none;border:none;padding:0;font:inherit;font-weight:700;color:var(--accent);text-decoration:underline;text-underline-offset:3px;min-height:24px}
+.nowrap{white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:var(--ink2)}
+/* log */
+.log-r{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--line2);font-size:13px}
+.log-r .w{color:var(--muted)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+/* dialog */
+dialog{border:none;border-radius:16px;padding:0;width:min(720px,calc(100vw - 24px));max-height:calc(100vh - 48px)}
+dialog::backdrop{background:rgba(22,24,29,.5)}
+.dlg-in{padding:24px;display:flex;flex-direction:column;gap:16px}
+.dlg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.dlg-grid .gate ul li{grid-template-columns:20px minmax(0,1fr)}
+.tick{font-weight:700}.tick.y{color:var(--accent-ink)}.tick.n{color:var(--late-ink)}
+@media (max-width:700px){
+  .top-r{align-items:flex-start}
+  .roles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dlg-grid{grid-template-columns:1fr}
+  .wrap{padding:20px 14px 40px}
+  .card{padding:18px}
+}
+@media print{
+  .seg,.btn-ghost,.skip{display:none!important}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#kandungan">Langkau ke kandungan</a>
+<div class="wrap" id="kandungan">
+
+<header class="top">
+  <div class="top-l">
+    <div class="eyebrow">Roster Kit · Papan pemuka kemajuan</div>
+    <h1 id="tajuk">Memuatkan…</h1>
+    <p class="muted" id="nota"></p>
+  </div>
+  <div class="top-r">
+    <div class="seg" role="group" aria-label="Mod paparan">
+      <button type="button" id="btn-biasa" aria-pressed="true">Mod biasa</button>
+      <button type="button" id="btn-anon" aria-pressed="false">Mod demo tanpa nama</button>
+    </div>
+    <div class="pills">
+      <span class="pill" id="pill-sumber"></span>
+      <span class="pill" id="pill-masa"></span>
+    </div>
+  </div>
+</header>
+
+<div id="ralat" class="ralat" hidden></div>
+
+<section class="hebahan" id="hebahan" aria-label="Hebahan daripada lead" hidden></section>
+
+<div class="anon-nota" id="anon-nota" hidden><b>Mod demo tanpa nama aktif.</b> Nama diganti dengan kod (Ahli-01, Ahli-02 dan seterusnya) supaya papan pemuka boleh dipamer di skrin awam.</div>
+
+<section class="kpi" id="kpi" aria-label="Ringkasan"></section>
+
+<section class="card" aria-labelledby="h-masa">
+  <div class="card-h">
+    <h2 id="h-masa">Garis masa dan tarikh penting</h2>
+    <span class="muted sm">Isi bar = peratus kursus yang siap peringkat itu.</span>
+  </div>
+  <div class="scroll-x"><div class="gantt" id="gantt"></div></div>
+</section>
+
+<div class="row">
+  <section class="card grow2" aria-labelledby="h-jabatan">
+    <div class="card-h">
+      <h2 id="h-jabatan">Peratus siap mengikut jabatan</h2>
+      <span class="muted sm">Klik jabatan untuk tapis jadual</span>
+    </div>
+    <div class="stack" id="jabatan"></div>
+    <button type="button" class="btn-ghost" id="btn-semua">Papar semua jabatan</button>
+  </section>
+
+  <section class="card grow1" aria-labelledby="h-peranan">
+    <h2 id="h-peranan">Menunggu tindakan siapa?</h2>
+    <div class="roles" role="group" aria-label="Pilih peranan" id="peranan-btn"></div>
+    <p class="sm" id="peranan-nota"></p>
+    <div class="stack-sm" id="peranan"></div>
+  </section>
+</div>
+
+<div class="row">
+  <section class="card grow1" aria-labelledby="h-amaran">
+    <h2 id="h-amaran">Amaran automatik</h2>
+    <p class="rule sm" id="peraturan"></p>
+    <div class="stack-sm" id="amaran"></div>
+  </section>
+
+  <section class="card grow1" aria-labelledby="h-gate">
+    <h2 id="h-gate">Senarai semak kualiti (quality gate)</h2>
+    <p class="sm muted">Status tidak boleh ditukar kepada <b>Siap</b> selagi semua item senarai semak peringkat itu belum ditanda. Item yang paling kerap tertinggal ditunjukkan di bawah.</p>
+    <div class="stack" id="gate"></div>
+  </section>
+</div>
+
+<section class="card" aria-labelledby="h-jadual">
+  <div class="card-h">
+    <h2 id="h-jadual">Status setiap kursus</h2>
+    <span class="sm muted">Menunjukkan: <b class="ink" id="tapis-label"></b></span>
+  </div>
+  <p class="sm muted">Klik kod kursus untuk lihat senarai semak dan jejak audit kursus itu.</p>
+  <div class="scroll-x">
+    <table class="tbl">
+      <thead><tr>
+        <th scope="col">Kursus</th><th scope="col">AJK (draf)</th><th scope="col">Vetter (semakan)</th><th scope="col">RP (pengesahan)</th><th scope="col">Tarikh akhir peringkat</th><th scope="col">Kemas kini</th>
+      </tr></thead>
+      <tbody id="jadual"></tbody>
+    </table>
+  </div>
+  <div class="legend" id="legend"></div>
+</section>
+
+<div class="row">
+  <section class="card grow1" aria-labelledby="h-log">
+    <div class="card-h">
+      <h2 id="h-log">Jejak audit terkini</h2>
+      <button type="button" class="btn-ghost sm-btn" id="btn-log-csv">Muat turun log penuh (CSV)</button>
+    </div>
+    <p class="sm muted">Setiap perubahan status dan tanda senarai semak direkod secara automatik oleh Apps Script dalam tab Log. Tiada siapa perlu menulisnya.</p>
+    <div id="log"></div>
+  </section>
+
+  <section class="card dark grow1" aria-labelledby="h-rahsia">
+    <h2 id="h-rahsia">Tidak dipaparkan di halaman ini</h2>
+    <ul>
+      <li>Pautan fail kertas soalan dan skema jawapan</li>
+      <li>Ulasan Vetter dan catatan RP</li>
+      <li>Emel dan nombor telefon ahli</li>
+    </ul>
+    <p class="sm">Semua ini kekal dalam tab Sheet yang dikongsi terhad. Apps Script hanya menghantar lajur status, senarai semak dan log kepada halaman ini.</p>
+  </section>
+</div>
+
+<footer class="foot">
+  <span>Roster Kit · kit sumber terbuka untuk jawatankuasa peperiksaan</span>
+  <span id="foot-sumber"></span>
+</footer>
+</div>
+
+<dialog id="dlg" aria-labelledby="dlg-h">
+  <div class="dlg-in">
+    <div class="card-h">
+      <h2 id="dlg-h"></h2>
+      <button type="button" class="btn-ghost sm-btn" id="dlg-tutup">Tutup</button>
+    </div>
+    <div id="dlg-body"></div>
+  </div>
+</dialog>
+
+<script>
+// Tetapan Roster Kit. Ini satu-satunya fail yang fakulti perlu ubah.
+window.ROSTER_KIT_CONFIG = {
+  // URL Web App Apps Script (berakhir dengan /exec). Biarkan kosong untuk guna data demo.
+  // Perlu akses "Anyone" dan tambah ?format=json di hujung URL. Lihat PANDUAN.md, langkah 4.
+  sumberUrl: "",
+
+  // Fail sandaran jika sumberUrl kosong atau gagal dibaca.
+  sandaranUrl: "data/demo.json",
+
+  // Peraturan amaran (hari).
+  hariTidakDikemasKini: 7,
+  hariPindaanTertangguh: 3
+};
+</script>
+<script>window.ROSTER_KIT_DATA = <?!= dataJson ?>;</script>
+<script>
+/* Roster Kit: papan pemuka kemajuan peperiksaan.
+   Membaca JSON daripada Web App Apps Script (config.sumberUrl) atau fail demo. */
+(function () {
+  "use strict";
+
+  var CFG = window.ROSTER_KIT_CONFIG || {};
+  var STAGES = ["draf", "semakan", "rp"];
+  var STAGE_NAME = { draf: "Draf", semakan: "Semakan", rp: "Pengesahan RP" };
+  var STAGE_COL = { draf: "Status Draf", semakan: "Status Semakan", rp: "Status RP" };
+  var ROLE_OF = { draf: "ajk", semakan: "vetter", rp: "rp" };
+  var BULAN = ["Jan", "Feb", "Mac", "Apr", "Mei", "Jun", "Jul", "Ogo", "Sep", "Okt", "Nov", "Dis"];
+  var DAY = 86400000;
+
+  var params = new URLSearchParams(location.search);
+  var state = {
+    data: null,
+    anon: params.get("anon") === "1",
+    dept: null,
+    role: "lead",
+    today: null,
+    sourceLabel: ""
+  };
+
+  // ---------- util ----------
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function parseDate(s) {
+    if (!s) return null;
+    if (s instanceof Date) return s;
+    var m = String(s).match(/^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2})(?::(\d{2}))?)?/);
+    if (!m) { var d = new Date(s); return isNaN(d) ? null : d; }
+    return new Date(+m[1], +m[2] - 1, +m[3], +(m[4] || 0), +(m[5] || 0), +(m[6] || 0));
+  }
+  function dayStart(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  function daysBetween(a, b) { return Math.round((dayStart(b) - dayStart(a)) / DAY); }
+  function fmtDate(d) { return d ? d.getDate() + " " + BULAN[d.getMonth()] : ""; }
+  function fmtDateTime(d) {
+    if (!d) return "";
+    var h = d.getHours(), m = String(d.getMinutes()).padStart(2, "0");
+    var ap = h < 12 ? "pagi" : h < 19 ? "petang" : "malam";
+    var h12 = h % 12 === 0 ? 12 : h % 12;
+    return fmtDate(d) + " " + d.getFullYear() + ", " + h12 + ":" + m + " " + ap;
+  }
+  function ago(d) {
+    var n = daysBetween(d, state.today);
+    if (n <= 0) return "Hari ini";
+    if (n === 1) return "Semalam";
+    return n + " hari lalu";
+  }
+  function norm(s) { return String(s || "").trim().toLowerCase(); }
+  function statusKey(s) {
+    var v = norm(s);
+    if (v === "siap") return "siap";
+    if (v === "dalam proses" || v === "proses") return "proses";
+    if (v === "perlu pindaan" || v === "pindaan") return "pindaan";
+    return "belum";
+  }
+  var CHIP_LABEL = { siap: "Siap", proses: "Proses", belum: "Belum", pindaan: "Pindaan", lewat: "Lewat" };
+  function chip(key, label) { return '<span class="chip c-' + key + '">' + esc(label || CHIP_LABEL[key]) + "</span>"; }
+  function download(name, text) {
+    var blob = new Blob(["\ufeff" + text], { type: "text/csv;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 0);
+  }
+  function csv(rows) {
+    return rows.map(function (r) {
+      return r.map(function (c) {
+        c = String(c == null ? "" : c);
+        return /[",\n]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c;
+      }).join(",");
+    }).join("\n") + "\n";
+  }
+
+  // ---------- names / anonymous mode ----------
+  var anonMap = {};
+  function buildAnon(d) {
+    anonMap = {};
+    var n = 0;
+    function add(p) { if (p && !(p in anonMap)) anonMap[p] = "Ahli-" + String(++n).padStart(2, "0"); }
+    d.kursus.forEach(function (k) { add(k.ajk); add(k.vetter); add(k.rp); });
+    d.log.forEach(function (l) { add(l.oleh); });
+  }
+  function nm(p) {
+    if (!p) return "Belum dilantik";
+    return state.anon ? (anonMap[p] || "Ahli") : p;
+  }
+
+  // ---------- model ----------
+  function stageOf(k) {
+    for (var i = 0; i < STAGES.length; i++) if (statusKey(k.status[STAGES[i]]) !== "siap") return STAGES[i];
+    return null;
+  }
+  function deadline(stage) {
+    var t = state.data.tarikh.filter(function (x) { return x.peringkat === stage; })[0];
+    return t ? parseDate(t.tamat) : null;
+  }
+  function lateDays(k) {
+    var s = stageOf(k); if (!s) return 0;
+    var dl = deadline(s); if (!dl) return 0;
+    var n = daysBetween(dl, state.today);
+    return n > 0 ? n : 0;
+  }
+  function staleDays(k) { var d = parseDate(k.kemaskini); return d ? daysBetween(d, state.today) : 0; }
+  function isStale(k) { return stageOf(k) && staleDays(k) > (CFG.hariTidakDikemasKini || 7); }
+  function isAmend(k) { return statusKey(k.status.semakan) === "pindaan"; }
+  function ownerRole(k) {
+    var s = stageOf(k); if (!s) return null;
+    if (s === "semakan" && isAmend(k)) return "ajk";
+    return ROLE_OF[s];
+  }
+  function ownerName(k) {
+    var r = ownerRole(k);
+    return r === "ajk" ? k.ajk : r === "vetter" ? k.vetter : r === "rp" ? k.rp : "";
+  }
+  function checks(k, stage) {
+    var c = (state.data.semakan[k.kod] || {})[stage] || [];
+    var items = state.data.senaraiSemak[stage] || [];
+    var done = 0;
+    for (var i = 0; i < items.length; i++) if (c[i] === true || norm(c[i]) === "true") done++;
+    return { done: done, total: items.length, ticks: items.map(function (_, i) { return c[i] === true || norm(c[i]) === "true"; }) };
+  }
+  function pctOf(list) {
+    var t = list.length * 3, n = 0;
+    list.forEach(function (k) { STAGES.forEach(function (s) { if (statusKey(k.status[s]) === "siap") n++; }); });
+    return t ? Math.round(n / t * 100) : 0;
+  }
+
+  // ---------- render ----------
+  function render() {
+    var d = state.data;
+    document.body.classList.toggle("is-anon", state.anon);
+    $("btn-biasa").setAttribute("aria-pressed", state.anon ? "false" : "true");
+    $("btn-anon").setAttribute("aria-pressed", state.anon ? "true" : "false");
+    $("anon-nota").hidden = !state.anon;
+
+    $("tajuk").textContent = d.meta.tajuk + (d.meta.organisasi ? " · " + d.meta.organisasi : "");
+    $("nota").textContent = d.meta.nota || "";
+    $("pill-sumber").innerHTML = "<b>Sumber:</b> " + esc(state.sourceLabel);
+    $("pill-masa").textContent = "Dibaca " + fmtDateTime(parseDate(d.meta.dijana) || new Date());
+    $("foot-sumber").textContent = d.meta.sumber === "demo" ? "Data rekaan untuk demonstrasi" : "Data langsung daripada Google Sheet";
+
+    renderHebahan(d); renderKpi(d); renderGantt(d); renderDept(d); renderRole(d);
+    renderWarn(d); renderGate(d); renderTable(d); renderLog(d);
+  }
+
+  function renderHebahan(d) {
+    var h = (d.hebahan || []).filter(function (x) { return x.mesej; });
+    $("hebahan").hidden = !h.length;
+    $("hebahan").innerHTML = h.slice(0, 3).map(function (x) {
+      return '<div class="h-item"><span class="h-tag">Hebahan lead · ' + esc(fmtDate(parseDate(x.tarikh))) +
+        '</span><span>' + esc(x.mesej) + "</span></div>";
+    }).join("");
+  }
+
+  function renderKpi(d) {
+    var K = d.kursus;
+    var rp = K.filter(function (k) { return statusKey(k.status.rp) === "siap"; }).length;
+    var amend = K.filter(isAmend).length;
+    var late = K.filter(function (k) { return lateDays(k) > 0; }).length;
+    var stale = K.filter(isStale).length;
+    var next = d.tarikh.map(function (t) { return { t: t, e: parseDate(t.tamat) }; })
+      .filter(function (x) { return x.e && daysBetween(state.today, x.e) >= 0; })
+      .sort(function (a, b) { return a.e - b.e; })[0];
+    var pct = pctOf(K);
+    var nextHtml = next
+      ? '<div class="v">' + daysBetween(state.today, next.e) + ' <small>hari</small></div><div class="s">' + esc(next.t.label) + " · " + esc(fmtDate(next.e)) + "</div>"
+      : '<div class="v">-</div><div class="s">Tiada tarikh akan datang</div>';
+    $("kpi").innerHTML =
+      '<div class="k"><div class="l">Kemajuan keseluruhan</div><div class="v">' + pct + '%</div><div class="bar"><span style="width:' + pct + '%"></span></div></div>' +
+      '<div class="k"><div class="l">Disahkan RP</div><div class="v">' + rp + " <small>/ " + K.length + '</small></div><div class="s">sedia diserahkan</div></div>' +
+      '<div class="k"><div class="l">Tarikh akhir seterusnya</div>' + nextHtml + "</div>" +
+      '<div class="k amend"><div class="l">Perlu pindaan</div><div class="v">' + amend + '</div><div class="s">dikembalikan oleh Vetter</div></div>' +
+      '<div class="k late"><div class="l">Lewat tarikh akhir</div><div class="v">' + late + '</div><div class="s">' + stale + " juga tidak dikemas kini &gt; " + (CFG.hariTidakDikemasKini || 7) + " hari</div></div>";
+  }
+
+  function renderGantt(d) {
+    var T = d.tarikh.map(function (t) { return { t: t, s: parseDate(t.mula), e: parseDate(t.tamat) }; }).filter(function (x) { return x.s && x.e; });
+    if (!T.length) { $("gantt").innerHTML = '<p class="muted">Tiada tarikh dalam tab Tarikh.</p>'; return; }
+    var min = new Date(Math.min.apply(null, T.map(function (x) { return x.s; })));
+    var max = new Date(Math.max.apply(null, T.map(function (x) { return x.e; })));
+    min = new Date(min - 3 * DAY); max = new Date(+max + 7 * DAY);
+    var span = (max - min) || DAY;
+    var pos = function (dt) { return Math.max(0, Math.min(100, (dt - min) / span * 100)); };
+    var ticks = "", t0 = dayStart(min);
+    while (t0.getDay() !== 1) t0 = new Date(+t0 + DAY);
+    var step = span / DAY > 100 ? 14 : 7;
+    for (var t = t0; t <= max; t = new Date(+t + step * DAY)) {
+      ticks += '<span style="left:' + pos(t).toFixed(2) + '%">' + fmtDate(t) + "</span>";
+    }
+    var K = d.kursus;
+    var rows = T.map(function (x) {
+      var l = pos(x.s), r = pos(new Date(+x.e + DAY)), w = Math.max(r - l, 0.8);
+      var name = '<span class="g-name"><b>' + esc(x.t.label) + "</b><span>" + esc(x.t.pemilik ? x.t.pemilik + " · " : "") +
+        esc(fmtDate(x.s) + (+x.s === +x.e ? "" : "–" + fmtDate(x.e))) + "</span></span>";
+      if (+x.s === +x.e) {
+        return '<div class="g-row">' + name + '<div class="g-track"><span class="g-ms" style="left:' + l.toFixed(2) + '%" aria-hidden="true"></span>' +
+          '<span class="g-pct" style="left:calc(' + l.toFixed(2) + '% + 14px)">' + esc(fmtDate(x.s)) + "</span></div></div>";
+      }
+      var p = null;
+      if (STAGES.indexOf(x.t.peringkat) >= 0) {
+        p = K.length ? Math.round(K.filter(function (k) { return statusKey(k.status[x.t.peringkat]) === "siap"; }).length / K.length * 100) : 0;
+      }
+      return '<div class="g-row">' + name + '<div class="g-track"><div class="g-bar" style="left:' + l.toFixed(2) + "%;width:" + w.toFixed(2) + '%">' +
+        (p == null ? "" : '<span style="width:' + p + '%"></span>') + "</div>" +
+        (p == null ? "" : '<span class="g-pct" style="left:calc(' + (l + w).toFixed(2) + '% + 8px)">' + p + "%</span>") + "</div></div>";
+    }).join("");
+    var tp = pos(state.today);
+    var todayHtml = state.today >= min && state.today <= max
+      ? '<div class="g-today" style="left:calc(210px + (100% - 210px) * ' + (tp / 100).toFixed(4) + ')" aria-hidden="true"></div>' +
+        '<span class="g-today-l" style="left:calc(210px + (100% - 210px) * ' + (tp / 100).toFixed(4) + ' + 6px)">Hari ini</span>'
+      : "";
+    $("gantt").innerHTML = '<div class="g-head"><span>Peringkat</span><div class="g-ticks">' + ticks + "</div></div>" +
+      '<div class="gantt-pad" style="position:relative">' + rows + todayHtml + "</div>";
+  }
+
+  function depts(d) {
+    var seen = [], out = [];
+    d.kursus.forEach(function (k) { if (seen.indexOf(k.jabatan) < 0) { seen.push(k.jabatan); out.push(k.jabatan); } });
+    return out;
+  }
+
+  function renderDept(d) {
+    $("jabatan").innerHTML = depts(d).map(function (j, idx) {
+      var list = d.kursus.filter(function (k) { return k.jabatan === j; });
+      var lt = list.filter(function (k) { return lateDays(k) > 0; }).length;
+      var cnt = function (s) { return list.filter(function (k) { return statusKey(k.status[s]) === "siap"; }).length + "/" + list.length; };
+      var p = pctOf(list);
+      return '<button type="button" class="dept" data-dept="' + idx + '" aria-pressed="' + (state.dept === j) + '">' +
+        '<span class="t"><b>' + esc(j) + "</b><span>" + p + "% · " + list.length + " kursus</span></span>" +
+        '<span class="bar lg"><span style="width:' + p + '%"></span></span>' +
+        '<span class="m"><span>Draf ' + cnt("draf") + "</span><span>Semakan " + cnt("semakan") + "</span><span>RP " + cnt("rp") + "</span>" +
+        '<span class="' + (lt ? "bad" : "ok") + '">' + (lt ? lt + " lewat" : "Ikut jadual") + "</span></span></button>";
+    }).join("");
+    var all = depts(d);
+    Array.prototype.forEach.call($("jabatan").querySelectorAll(".dept"), function (b) {
+      b.addEventListener("click", function () {
+        var j = all[+b.dataset.dept];
+        state.dept = state.dept === j ? null : j;
+        renderDept(d); renderTable(d);
+      });
+    });
+  }
+
+  var ROLES = [
+    { id: "lead", label: "Lead", note: "Lead melihat semua kursus yang lewat, tersekat atau belum lengkap pelantikan, untuk disusuli." },
+    { id: "ajk", label: "AJK", note: "AJK (Author) edit lajur Status Draf sahaja. Senarai ini: draf belum siap dan kertas yang dikembalikan untuk pindaan." },
+    { id: "vetter", label: "Vetter", note: "Vetter edit lajur Status Semakan sahaja. Senarai ini: draf yang sedia disemak." },
+    { id: "rp", label: "RP", note: "RP edit lajur Status RP sahaja. Senarai ini: kertas yang sudah lulus semakan." }
+  ];
+
+  function renderRole(d) {
+    $("peranan-btn").innerHTML = ROLES.map(function (r) {
+      return '<button type="button" data-role="' + r.id + '" aria-pressed="' + (state.role === r.id) + '">' + r.label + "</button>";
+    }).join("");
+    Array.prototype.forEach.call($("peranan-btn").querySelectorAll("button"), function (b) {
+      b.addEventListener("click", function () { state.role = b.dataset.role; renderRole(d); });
+    });
+    $("peranan-nota").textContent = ROLES.filter(function (r) { return r.id === state.role; })[0].note;
+    var q = d.kursus.filter(function (k) {
+      if (!stageOf(k)) return false;
+      if (state.role === "lead") return lateDays(k) > 0 || isStale(k) || !k.rp || !k.vetter;
+      return ownerRole(k) === state.role;
+    });
+    q.sort(function (a, b) { return lateDays(b) - lateDays(a); });
+    $("peranan").innerHTML = q.length ? q.map(function (k) {
+      var s = stageOf(k), lt = lateDays(k), dl = deadline(s);
+      var what = isAmend(k) && s === "semakan" ? "Buat pindaan dan hantar semula"
+        : state.role === "lead" ? "Tersekat di " + STAGE_NAME[s]
+        : { draf: "Siapkan draf", semakan: "Semak draf", rp: "Sahkan kertas" }[s];
+      var tag = lt ? chip("lewat", "Lewat " + lt + " hari") : chip("belum", dl ? fmtDate(dl) : "-");
+      return '<div class="item"><div class="t"><b>' + esc(k.kod + " " + k.nama) + "</b>" + tag + '</div><div class="d">' +
+        esc(what) + " · " + esc(nm(ownerName(k))) + "</div></div>";
+    }).join("") : '<p class="muted">Tiada kerja menunggu untuk peranan ini.</p>';
+  }
+
+  function renderWarn(d) {
+    var hs = CFG.hariTidakDikemasKini || 7, hp = CFG.hariPindaanTertangguh || 3;
+    $("peraturan").innerHTML = "Peraturan tetap, bukan AI: <b>lewat</b> tarikh akhir peringkat · <b>tidak dikemas kini</b> lebih " + hs +
+      " hari · <b>pindaan</b> belum dihantar semula lebih " + hp + " hari · <b>tiada Vetter atau RP</b> dilantik.";
+    var W = [];
+    d.kursus.forEach(function (k) {
+      var s = stageOf(k);
+      if (!s) return;
+      if (!k.vetter) W.push({ k: k, kind: "Tiada Vetter", det: "Vetter belum dilantik dalam tab Status", who: "Lead", n: 999 });
+      if (!k.rp) W.push({ k: k, kind: "Tiada RP", det: "RP belum dilantik dalam tab Status", who: "Lead", n: 998 });
+      var lt = lateDays(k);
+      if (lt && !(s === "semakan" && isAmend(k))) W.push({ k: k, kind: "Lewat " + lt + " hari", det: STAGE_NAME[s] + " melepasi " + fmtDate(deadline(s)), who: nm(ownerName(k)), n: lt });
+      var sd = staleDays(k);
+      if (isAmend(k) && sd > hp) W.push({ k: k, kind: "Pindaan " + sd + " hari", det: "Dikembalikan, belum dihantar semula", who: nm(k.ajk), n: sd });
+      else if (isStale(k) && !lt) W.push({ k: k, kind: "Senyap " + sd + " hari", det: "Tiada kemas kini dalam Sheet", who: nm(ownerName(k)), n: sd });
+    });
+    W.sort(function (a, b) { return b.n - a.n; });
+    $("amaran").innerHTML = W.length ? W.map(function (w) {
+      return '<div class="item warn"><div class="t"><b>' + esc(w.k.kod + " " + w.k.nama) + '</b><span class="k2">' + esc(w.kind) +
+        '</span></div><div class="d">' + esc(w.det) + " · " + esc(w.who) + "</div></div>";
+    }).join("") : '<p class="muted">Tiada amaran. Semua kursus ikut jadual.</p>';
+  }
+
+  function renderGate(d) {
+    var K = d.kursus;
+    $("gate").innerHTML = STAGES.map(function (s) {
+      var items = d.senaraiSemak[s] || [];
+      var full = K.filter(function (k) { var c = checks(k, s); return c.total && c.done === c.total; }).length;
+      var counts = items.map(function (_, i) { return K.filter(function (k) { return checks(k, s).ticks[i]; }).length; });
+      var minC = Math.min.apply(null, counts.concat([K.length]));
+      return '<div class="gate"><div class="t"><b>' + esc(STAGE_NAME[s]) + " · " + esc({ draf: "AJK", semakan: "Vetter", rp: "RP" }[s]) +
+        "</b><span>" + full + "/" + K.length + " kursus lengkap</span></div><ul>" +
+        items.map(function (it, i) {
+          var p = K.length ? Math.round(counts[i] / K.length * 100) : 0;
+          var low = counts[i] === minC && counts[i] < K.length;
+          return '<li class="' + (low ? "low" : "") + '"><span>' + esc(it) + (low ? " (paling kerap tertinggal)" : "") +
+            '</span><span class="bar"><span style="width:' + p + '%"></span></span><span class="n">' + counts[i] + "/" + K.length + "</span></li>";
+        }).join("") + "</ul></div>";
+    }).join("");
+  }
+
+  function cell(k, s) {
+    var key = statusKey(k.status[s]);
+    var label = CHIP_LABEL[key];
+    if (stageOf(k) === s && lateDays(k) > 0 && key !== "pindaan") key = "lewat", label = "Lewat";
+    var c = checks(k, s);
+    return chip(key, label) + '<span class="gk' + (c.done === c.total ? " full" : "") + '" title="Senarai semak">' + c.done + "/" + c.total + "</span>";
+  }
+
+  function renderTable(d) {
+    var list = state.dept ? d.kursus.filter(function (k) { return k.jabatan === state.dept; }) : d.kursus;
+    $("tapis-label").textContent = state.dept || "Semua jabatan (" + d.kursus.length + " kursus)";
+    $("jadual").innerHTML = list.map(function (k) {
+      var s = stageOf(k), due = "Selesai", dueCls = "ok";
+      if (s) {
+        var dl = deadline(s), lt = lateDays(k);
+        var g = dl ? daysBetween(state.today, dl) : null;
+        due = (s === "semakan" && isAmend(k) ? "Pindaan" : STAGE_NAME[s]) + (dl ? " · " + fmtDate(dl) : "") +
+          (g == null ? "" : lt ? " (lewat " + lt + " hari)" : " (" + g + " hari lagi)");
+        dueCls = lt ? "bad" : "";
+      }
+      var kd = parseDate(k.kemaskini);
+      return "<tr>" +
+        '<td><button type="button" class="linkbtn" data-kod="' + esc(k.kod) + '">' + esc(k.kod) + '</button><br><span class="who">' + esc(k.nama) + " · " + esc(k.jabatan.replace(/^Jabatan\s+/i, "")) + "</span></td>" +
+        "<td>" + cell(k, "draf") + '<br><span class="who">' + esc(nm(k.ajk)) + "</span></td>" +
+        "<td>" + cell(k, "semakan") + '<br><span class="who">' + esc(nm(k.vetter)) + "</span></td>" +
+        "<td>" + cell(k, "rp") + '<br><span class="who">' + esc(nm(k.rp)) + "</span></td>" +
+        '<td class="nowrap"><span class="' + dueCls + '">' + esc(due) + "</span></td>" +
+        '<td class="nowrap"><span class="' + (isStale(k) ? "bad" : "") + '">' + (kd ? esc(ago(kd)) : "-") + "</span></td></tr>";
+    }).join("");
+    Array.prototype.forEach.call($("jadual").querySelectorAll(".linkbtn"), function (b) {
+      b.addEventListener("click", function () { openCourse(b.dataset.kod, b); });
+    });
+    $("legend").innerHTML = ["siap", "proses", "pindaan", "lewat", "belum"].map(function (k) {
+      return "<span>" + chip(k) + " " + { siap: "selesai", proses: "sedang dibuat", pindaan: "dikembalikan oleh Vetter", lewat: "melepasi tarikh akhir", belum: "belum bermula" }[k] + "</span>";
+    }).join("") + '<span><span class="gk">3/4</span> item senarai semak ditanda</span>';
+  }
+
+  function logText(l) {
+    var col = String(l.lajur || "");
+    var m = col.match(/^Semak (Draf|Semakan|RP) #(\d+)$/);
+    if (m) {
+      var st = { Draf: "draf", Semakan: "semakan", RP: "rp" }[m[1]];
+      var item = (state.data.senaraiSemak[st] || [])[+m[2] - 1] || ("item " + m[2]);
+      return (norm(l.kepada) === "true" ? "menanda" : "membuang tanda") + " <b>" + esc(item) + "</b> (" + esc(m[1]) + ")";
+    }
+    return "menukar " + esc(col) + " kepada " + chip(statusKey(l.kepada), l.kepada);
+  }
+
+  function renderLog(d) {
+    var L = d.log.filter(function (l) { return !/^Semak /.test(l.lajur); }).slice(0, 8);
+    $("log").innerHTML = L.length ? L.map(function (l) {
+      var t = parseDate(l.masa);
+      return '<div class="log-r"><span class="w">' + esc(t ? ago(t) : "") + "</span><span><b>" + esc(nm(l.oleh)) + "</b> " + logText(l) + " bagi <b>" + esc(l.kod) + "</b></span></div>";
+    }).join("") : '<p class="muted">Belum ada rekod dalam tab Log.</p>';
+  }
+
+  function auditRows(list) {
+    return [["Masa", "Oleh", "Kod", "Lajur", "Dari", "Kepada"]].concat(list.map(function (l) {
+      return [String(l.masa).replace("T", " "), nm(l.oleh), l.kod, l.lajur, l.dari, l.kepada];
+    }));
+  }
+
+  var lastFocus = null;
+  function openCourse(kod, from) {
+    var d = state.data, k = d.kursus.filter(function (x) { return x.kod === kod; })[0];
+    if (!k) return;
+    lastFocus = from;
+    $("dlg-h").textContent = k.kod + " " + k.nama;
+    var hist = d.log.filter(function (l) { return l.kod === kod; });
+    var grid = STAGES.map(function (s) {
+      var c = checks(k, s), items = d.senaraiSemak[s] || [];
+      return '<div class="gate"><div class="t"><b>' + esc(STAGE_NAME[s]) + "</b>" + chip(statusKey(k.status[s]), k.status[s] || "Belum mula") + "</div>" +
+        '<div class="sm muted">' + esc(nm({ draf: k.ajk, semakan: k.vetter, rp: k.rp }[s])) + " · " + c.done + "/" + c.total + " item</div><ul>" +
+        items.map(function (it, i) {
+          return '<li><span class="tick ' + (c.ticks[i] ? "y" : "n") + '" aria-label="' + (c.ticks[i] ? "Ditanda" : "Belum") + '">' + (c.ticks[i] ? "✓" : "✗") + "</span><span>" + esc(it) + "</span></li>";
+        }).join("") + "</ul></div>";
+    }).join("");
+    $("dlg-body").innerHTML = '<div class="dlg-grid">' + grid + "</div>" +
+      '<div class="card-h"><h3 style="margin:0;font-family:var(--f-head)">Jejak audit (' + hist.length + ' rekod)</h3>' +
+      '<button type="button" class="btn-ghost sm-btn" id="dlg-csv">Muat turun jejak audit kursus (CSV)</button></div>' +
+      (hist.length ? hist.map(function (l) {
+        var t = parseDate(l.masa);
+        return '<div class="log-r"><span class="w">' + esc(t ? fmtDate(t) + " " + String(t.getHours()).padStart(2, "0") + ":" + String(t.getMinutes()).padStart(2, "0") : "") + "</span><span><b>" + esc(nm(l.oleh)) + "</b> " + logText(l) + "</span></div>";
+      }).join("") : '<p class="muted">Tiada rekod untuk kursus ini.</p>');
+    $("dlg-csv").addEventListener("click", function () { download("audit-" + kod + ".csv", csv(auditRows(hist))); });
+    var dlg = $("dlg");
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+  }
+
+  // ---------- load ----------
+  function wire() {
+    $("btn-biasa").addEventListener("click", function () { state.anon = false; render(); });
+    $("btn-anon").addEventListener("click", function () { state.anon = true; render(); });
+    $("btn-semua").addEventListener("click", function () { state.dept = null; renderDept(state.data); renderTable(state.data); });
+    $("btn-log-csv").addEventListener("click", function () { download("log-audit-penuh.csv", csv(auditRows(state.data.log))); });
+    $("dlg-tutup").addEventListener("click", function () { $("dlg").close(); });
+    $("dlg").addEventListener("close", function () { if (lastFocus) lastFocus.focus(); });
+  }
+
+  function validate(d) {
+    if (!d || !Array.isArray(d.kursus)) throw new Error("Format data tidak sah: tiada senarai kursus.");
+    d.meta = d.meta || {}; d.tarikh = d.tarikh || []; d.hebahan = d.hebahan || [];
+    d.senaraiSemak = d.senaraiSemak || {}; d.semakan = d.semakan || {}; d.log = d.log || [];
+    d.kursus.forEach(function (k) { k.status = k.status || {}; });
+    d.log.sort(function (a, b) { return String(b.masa).localeCompare(String(a.masa)); });
+    return d;
+  }
+
+  function get(url) {
+    return fetch(url, { cache: "no-store" }).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    });
+  }
+
+  function start(d, label) {
+    state.data = validate(d);
+    state.sourceLabel = label;
+    // Data demo membawa tarikh "hari ini" sendiri supaya demo kekal konsisten.
+    state.today = dayStart(d.meta.sumber === "demo" && d.meta.hariIni ? parseDate(d.meta.hariIni) : new Date());
+    buildAnon(state.data);
+    render();
+  }
+
+  wire();
+  // Dipaparkan terus oleh Apps Script (Papan.html): data sudah dibenamkan dalam halaman.
+  if (window.ROSTER_KIT_DATA) {
+    try { start(window.ROSTER_KIT_DATA, "Google Sheet fakulti"); }
+    catch (err) { $("ralat").hidden = false; $("ralat").textContent = "Data tidak dapat dibaca: " + err.message; }
+    return;
+  }
+  var live = params.get("sumber") === "demo" ? "" : (CFG.sumberUrl || "");
+  var fallback = CFG.sandaranUrl || "data/demo.json";
+  (live ? get(live).then(function (d) { start(d, "Google Sheet fakulti"); }) : Promise.reject(null))
+    .catch(function (err) {
+      if (err) {
+        $("ralat").hidden = false;
+        $("ralat").textContent = "Gagal membaca Google Sheet (" + err.message + "). Memaparkan data sandaran.";
+      }
+      return get(fallback).then(function (d) { start(d, d.meta && d.meta.sumber === "demo" ? "Data demo (rekaan)" : "Fail sandaran"); });
+    })
+    .catch(function (err) {
+      $("ralat").hidden = false;
+      $("ralat").textContent = "Data tidak dapat dibaca: " + err.message;
+      $("tajuk").textContent = "Roster Kit";
+    });
+})();
+</script>
+</body>
+</html>

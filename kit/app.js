@@ -447,6 +447,12 @@
   }
 
   wire();
+  // Dipaparkan terus oleh Apps Script (Papan.html): data sudah dibenamkan dalam halaman.
+  if (window.ROSTER_KIT_DATA) {
+    try { start(window.ROSTER_KIT_DATA, "Google Sheet fakulti"); }
+    catch (err) { $("ralat").hidden = false; $("ralat").textContent = "Data tidak dapat dibaca: " + err.message; }
+    return;
+  }
   var live = params.get("sumber") === "demo" ? "" : (CFG.sumberUrl || "");
   var fallback = CFG.sandaranUrl || "data/demo.json";
   (live ? get(live).then(function (d) { start(d, "Google Sheet fakulti"); }) : Promise.reject(null))
