@@ -24,7 +24,6 @@ var STAGES = [
   { key: "semakan", col: "Status Semakan", person: "Vetter", role: "Vetter", label: "Semakan" },
   { key: "rp",      col: "Status RP",      person: "RP",     role: "RP",     label: "RP" }
 ];
-var TZ = Session.getScriptTimeZone();
 
 // ---------------------------------------------------------------- menu
 function onOpen() {
@@ -368,6 +367,9 @@ function checklistRow(kod, key) {
 function norm(s) { return String(s == null ? "" : s).trim().toLowerCase(); }
 function str(s) { return s == null ? "" : String(s).trim(); }
 function iso(v) {
-  if (Object.prototype.toString.call(v) === "[object Date]" && !isNaN(v)) return Utilities.formatDate(v, TZ, "yyyy-MM-dd'T'HH:mm:ss");
+  // Zon waktu Sheet (Fail > Tetapan), bukan zon waktu projek skrip, supaya masa sama seperti yang dipaparkan dalam Sheet.
+  if (Object.prototype.toString.call(v) === "[object Date]" && !isNaN(v)) {
+    return Utilities.formatDate(v, SpreadsheetApp.getActive().getSpreadsheetTimeZone(), "yyyy-MM-dd'T'HH:mm:ss");
+  }
   return str(v);
 }
